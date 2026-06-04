@@ -12,6 +12,12 @@
 body {
   font-family: "Figtree", "sans-serif";
 }
+nav {
+  position: absolute;
+  width: 100%;
+  top: 20px;
+  border-radius: 5px;
+}
 .header-container {
   background-image: url("vl-hero-bg-4.1.png");
   height: 735px;
@@ -26,7 +32,7 @@ body {
 }
 .custom-btn:hover {
   color: white !important;
-  background: rgb(83, 92, 226) !important;
+  background: #535ce2 !important;
   opacity: 0.5;
   border-radius: 30px;
 }
@@ -700,78 +706,74 @@ body {
   font-size: 16px;
 }
 /* blog */
-.ourBlog{
-  display:flex;
+.ourBlog {
+  display: flex;
   justify-content: center;
   align-items: center;
-  gap:20px;
+  gap: 20px;
 }
-.blogCard{
+.blogCard {
   position: relative;
-  width:fit-content;
+  width: fit-content;
   background-color: white;
-  
-
 }
-.mainBlog{
+.mainBlog {
   position: relative;
-  top:-70px;
-  bottom:0;
+  top: -70px;
+  bottom: 0;
   /* border:1px solid #726efc; */
-  width:fit-content;
+  width: fit-content;
   box-shadow: 0 0 0 rgb(170, 169, 169);
 }
 
-
-.blog img{
+.blog img {
   object-fit: cover;
   display: block;
 }
 .right-arrow {
   position: absolute;
-  top:-15px;
-  right:-5px;
-   background:black;
+  top: -15px;
+  right: -5px;
+  background: black;
   width: 50px;
   height: 50px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  
 }
-.right-arrow i{
- fill:black;
- color:white;
+.right-arrow i {
+  fill: black;
+  color: white;
 }
-.blog-title{
-background-color: white;
-  display:flex; 
-  gap:10px;
-  padding:6px;
-  width:100%;
+.blog-title {
+  background-color: white;
+  display: flex;
+  gap: 10px;
+  padding: 6px;
+  width: 100%;
 }
-.blog-title a{
- text-decoration: none;
- color:grey;
- font-size: 15px;
+.blog-title a {
+  text-decoration: none;
+  color: grey;
+  font-size: 15px;
 }
-.blogContent{
+.blogContent {
   background-color: white;
 }
-.blogContent a{
-text-decoration: none;
-color:black;
-font-weight: 600;
-font-size: 20px;
- padding:0px 15px ;
+.blogContent a {
+  text-decoration: none;
+  color: black;
+  font-weight: 600;
+  font-size: 20px;
+  padding: 0px 15px;
 }
 
-.blogContent p{
-  padding:15px;
+.blogContent p {
+  padding: 15px;
   line-height: normal;
   font-size: 15px;
-  font-weight:600;
+  font-weight: 600;
 }
 /* footer */
 .ctaFooter {
@@ -987,20 +989,114 @@ font-size: 20px;
   color: #666;
 }
 /* responsive */
-@media (max-width: 480px) {
-  .carouselSlideItem {
-    height: 280px;
+@media (max-width: 1024px) {
+  .header-container {
+    height: auto !important;
+    overflow: hidden !important;
+    background-size: cover !important;
+    background-position: center top !important;
   }
 
-  .carouselSlideItem h5 {
-    font-size: 12px;
-    padding: 6px;
+  section.header,
+  header .header {
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    text-align: center !important;
+    padding: 30px 20px 0 !important;
+    margin: 0 !important;
+    gap: 10px !important;
+  }
+
+  section.header > section.leftSection {
+    width: 100% !important;
+    max-width: 100% !important;
+    text-align: center !important;
+  }
+
+  section.header > section.rightSection {
+    width: 100% !important;
+    max-width: 100% !important;
+    display: flex !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* hero-wrapper inline-block = wraps tightly around image */
+  section.header > section.rightSection .hero-wrapper {
+    position: relative !important;
+    display: inline-block !important;
+    line-height: 0;
+  }
+
+  section.header > section.rightSection .hero-wrapper > img:first-child {
+    width: auto !important;
+    max-width: 100% !important;
+    max-height: 400px !important;
+    height: auto !important;
+    display: block !important;
+  }
+
+  /* floating card stays inside image bounds */
+  .hero-box {
+    width: 55% !important;
+    bottom: 15px !important;
+    left: 15px !important;
+    transform: none !important;
+    padding: 8px !important;
+    font-size: 12px !important;
+  }
+
+  .hero-box h5 {
+    font-size: 12px !important;
+    margin-bottom: 3px !important;
+  }
+
+  /* avatar: width auto so no stretch */
+  .hero-group img {
+    width: auto !important;
+    height: 42px !important;
+    object-fit: contain !important;
+  }
+
+  .hero-counter {
+    justify-content: center !important;
+    flex-wrap: wrap !important;
+    gap: 15px !important;
+  }
+
+  .hero-counter .border-end {
+    display: none !important;
+  }
+
+  section.header h1 {
+    font-size: 30px !important;
+  }
+
+  .testimonial-container {
+    gap: 30px;
+  }
+
+  .testimonial-content {
+    flex: 0 0 40%;
+  }
+
+  .testimonial-slider {
+    flex: 0 0 55%;
+  }
+
+  .testimonial-cards {
+    /* min-height: 350px; */
+    height: auto;
+  }
+
+  .testimonial-arrows {
+    right: -10px;
   }
 }
 
-
 @media (max-width: 768px) {
-  
   .header-container {
     height: auto !important;
     overflow: hidden !important;
@@ -1201,7 +1297,7 @@ font-size: 20px;
   .price h2 {
     font-size: 45px;
   }
-  
+
   .testimonial-container {
     flex-direction: column;
     text-align: center;
@@ -1217,8 +1313,7 @@ font-size: 20px;
     margin-bottom: 20px;
   }
 
-  
- .testimonial-arrows{
+  .testimonial-arrows {
     position: relative !important;
     right: 0 !important;
     left: 0 !important;
@@ -1234,36 +1329,34 @@ font-size: 20px;
     margin-top: 20px;
   }
 
-
   .testimonial-cards {
     min-height: auto;
   }
-  
+
   /* blog */
-   .ourBlog{
-        flex-direction:column;
-        align-items:center;
-    }
+  .ourBlog {
+    flex-direction: column;
+    align-items: center;
+  }
 
-    .blogCard{
-        width:100%;
-        max-width:500px;
-    }
+  .blogCard {
+    width: 100%;
+    max-width: 500px;
+  }
 
-    .mainBlog{
-        width:92%;
-        margin-top:-45px;
-    }
+  .mainBlog {
+    width: 92%;
+    margin-top: -45px;
+  }
 
-    .blogContent h3 a{
-        font-size:18px;
-    }
+  .blogContent h3 a {
+    font-size: 18px;
+  }
 
-    .right-arrow{
-        width:42px;
-        height:42px;
-    }
-
+  .right-arrow {
+    width: 42px;
+    height: 42px;
+  }
 
   .ctaFooter {
     flex-direction: column;
@@ -1306,122 +1399,7 @@ font-size: 20px;
   }
 }
 
-  @media (max-width:1024px){
-  .header-container {
-    height: auto !important;
-    overflow: hidden !important;
-    background-size: cover !important;
-    background-position: center top !important;
-  }
-
-  section.header,
-  header .header {
-    flex-direction: column !important;
-    align-items: center !important;
-    justify-content: flex-start !important;
-    text-align: center !important;
-    padding: 30px 20px 0 !important;
-    margin: 0 !important;
-    gap: 10px !important;
-  }
-
-  section.header > section.leftSection {
-    width: 100% !important;
-    max-width: 100% !important;
-    text-align: center !important;
-  }
-
-  section.header > section.rightSection {
-    width: 100% !important;
-    max-width: 100% !important;
-    display: flex !important;
-    justify-content: center !important;
-    padding: 0 !important;
-    margin: 0 !important;
-  }
-
-  /* hero-wrapper inline-block = wraps tightly around image */
-  section.header > section.rightSection .hero-wrapper {
-    position: relative !important;
-    display: inline-block !important;
-    line-height: 0;
-  }
-
-  section.header > section.rightSection .hero-wrapper > img:first-child {
-    width: auto !important;
-    max-width: 100% !important;
-    max-height: 400px !important;
-    height: auto !important;
-    display: block !important;
-  }
-
-  /* floating card stays inside image bounds */
-  .hero-box {
-    width: 55% !important;
-    bottom: 15px !important;
-    left: 15px !important;
-    transform: none !important;
-    padding: 8px !important;
-    font-size: 12px !important;
-  }
-
-  .hero-box h5 {
-    font-size: 12px !important;
-    margin-bottom: 3px !important;
-  }
-
-  /* avatar: width auto so no stretch */
-  .hero-group img {
-    width: auto !important;
-    height: 42px !important;
-    object-fit: contain !important;
-  }
-
-  .hero-counter {
-    justify-content: center !important;
-    flex-wrap: wrap !important;
-    gap: 15px !important;
-  }
-
-  .hero-counter .border-end {
-    display: none !important;
-  }
-
-  section.header h1 {
-    font-size: 30px !important;
-  }
-}
-  
-@media (max-width: 1024px) {
-  /* testimonail */
-  
-
-  .testimonial-container {
-    gap: 30px;
-  }
-
-  .testimonial-content {
-    flex: 0 0 40%;
-  }
-
-  .testimonial-slider {
-    flex: 0 0 55%;
-  }
-
-  .testimonial-cards {
-    /* min-height: 350px; */
-    height:auto;
-  }
-
-  .testimonial-arrows {
-    right: -10px;
-  }
-  
-}
-
-
 @media (max-width: 576px) {
-
   .testimonialSection {
     padding: 40px 15px;
   }
@@ -1451,17 +1429,22 @@ font-size: 20px;
   }
 }
 
-
 /* --- SMALL MOBILE (≤480px) --- */
 @media (max-width: 480px) {
-
-  
-  .ourBlog{
-    overflow:hidden;
+  .carouselSlideItem {
+    height: 280px;
   }
-  .blog>img{
-    width:100% !important;
-    max-width:450px !important;
+
+  .carouselSlideItem h5 {
+    font-size: 12px;
+    padding: 6px;
+  }
+  .ourBlog {
+    overflow: hidden;
+  }
+  .blog > img {
+    width: 100% !important;
+    max-width: 450px !important;
     object-fit: cover;
   }
   section.header,
@@ -1500,7 +1483,6 @@ font-size: 20px;
     padding: 5px 10px !important;
   }
 
-
   #carouselExampleCaptions {
     padding-left: 40px !important;
     padding-right: 40px !important;
@@ -1521,22 +1503,7 @@ font-size: 20px;
   .price {
     top: -45px;
   }
-  /* .testimonial-container {
-    flex-direction: column;
-    text-align: center;
-  }
 
-  .testimonial-content {
-    max-width: 100%;
-  }
-
-  .testimonial-slider {
-    max-width: 100%;
-  }
-
-  .testimonial-arrows {
-    right: 10px !important;
-  } */
   /* our team */
   .teamHeadContent p {
     font-size: 36px;
@@ -1559,5 +1526,75 @@ font-size: 20px;
   .owl-next {
     width: 40px !important;
     height: 40px !important;
+  }
+}
+/* services  page */
+
+/* services page */
+.services-header {
+  background: url("vl-hero-bg-4.1.png") no-repeat center;
+  background-size: cover;
+  padding: 0 130px !important;
+
+  height: 350px; /* 👈 control fixed height */
+  overflow: hidden;
+}
+.custom-btn {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.custom-nav {
+  gap: 10px;
+}
+.header {
+  overflow-x: hidden;
+}
+
+.leftSection,
+.rightSection {
+  width: 100%;
+}
+
+/* 1024px fix */
+@media (max-width: 1024px) {
+  .navbar-nav {
+    gap: 8px;
+  }
+
+  .custom-nav form {
+    flex-shrink: 0;
+  }
+}
+@media (max-width: 576px) {
+  .navbar-nav {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .navbar-nav .nav-link {
+    font-size: 14px; /* text chota but clean */
+  }
+
+  .custom-nav img {
+    width: 110px; /* logo control */
+  }
+
+  .custom-nav form {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .custom-btn {
+    font-size: 13px;
+    padding: 6px 12px;
+  }
+}
+
+@media (max-width: 991px) {
+  .navbar-collapse {
+    background: #2e0797; /* same header bg */
+    padding: 15px;
+    border-radius: 10px;
   }
 }
