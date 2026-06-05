@@ -200,104 +200,140 @@
 
     <header class="absolute top-0 left-0 w-full z-50 pt-4 px-2 sm:px-6 lg:px-8">
       <div class="max-w-[1120px] mx-auto">
-        <div class="flex items-center justify-between px-4 py-2 rounded-[20px]" style="background-color: rgba(255, 255, 255, 0.05); backdrop-filter: blur(5px);">
+        <div
+          class="flex items-center justify-between gap-4 px-4 py-2 rounded-[20px]"
+          style="
+            background-color: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(5px);
+          "
+        >
           <!-- LOGO -->
-          <div class="w-[200px]">
+          <div class="flex-shrink-0">
             <a href="index.html">
-              <img src="vl-logo-1.1.png" class="h-10" alt="Otech logo" />
+              <img src="vl-logo-1.1.png" class="h-8 sm:h-10" />
             </a>
           </div>
 
-          <!-- MENU -->
+          <!-- DESKTOP MENU -->
           <nav class="hidden lg:flex flex-1 justify-center">
-            <ul class="flex items-center gap-[35px] text-white font-medium text-[15px]">
-              <li class="relative group">
-                <a href="index.html" class="hover:text-blue-300 transition-colors flex items-center gap-1">Home <i class="fa-solid fa-angle-down text-[12px] opacity-70"></i></a>
-              </li>
-              <li class="relative group">
-                <a href="about.html" class="text-white transition-colors flex items-center gap-1 font-bold">About us</a>
-              </li>
-              <li class="relative group">
-                <a href="services.html" class="hover:text-blue-300 transition-colors flex items-center gap-1">Services <i class="fa-solid fa-angle-down text-[12px] opacity-70"></i></a>
-              </li>
-              <li class="relative group">
-                <a href="#" class="hover:text-blue-300 transition-colors flex items-center gap-1">Pages <i class="fa-solid fa-angle-down text-[12px] opacity-70"></i></a>
-              </li>
-              <li class="relative group">
-                <a href="#" class="hover:text-blue-300 transition-colors flex items-center gap-1">Case Studies <i class="fa-solid fa-angle-down text-[12px] opacity-70"></i></a>
-              </li>
-              <li class="relative group">
-                <a href="#" class="hover:text-blue-300 transition-colors flex items-center gap-1">Blog <i class="fa-solid fa-angle-down text-[12px] opacity-70"></i></a>
-              </li>
+            <ul
+              class="flex items-center gap-[30px] text-white font-medium text-[20px]"
+            >
+              <li><a href="index.html">Home</a></li>
+              <li><a href="about.html" class="font-bold">About us</a></li>
+              <li><a href="services.html">Services</a></li>
+              <li><a href="pages.html">Pages</a></li>
+              <li><a href="case.html">Case Studies</a></li>
+              <li><a href="blog.html">Blog</a></li>
             </ul>
           </nav>
 
           <!-- BUTTON -->
-          <div class="hidden lg:flex w-[200px] justify-end">
-            <a href="#" class="bg-white hover:bg-gray-100 text-[#5e2ced] px-6 py-[12px] rounded-full font-bold text-[13px] transition-all duration-300 flex items-center gap-2">
+          <div class="hidden lg:flex items-center flex-shrink-0">
+            <a
+              href="#"
+              class="bg-white text-[#5e2ced] px-6 py-3 rounded-full font-bold text-[13px] flex items-center gap-2 hover:bg-[#5040e0] hover:text-[#5e2ced] transition-all"
+            >
               GET STARTED
-              <div class="w-6 h-6 rounded-full bg-[#f0ecfc] flex items-center justify-center text-[#5e2ced]">
+
+              <div
+                class="w-6 h-6 rounded-full bg-[#f0ecfc] flex items-center justify-center group-hover:bg-white group-hover:text-[#5e2ced]"
+              >
                 <i class="fa-solid fa-arrow-right-long text-[12px]"></i>
               </div>
             </a>
           </div>
 
-          <!-- MOBILE BUTTON -->
-          <button class="lg:hidden text-white text-2xl focus:outline-none">☰</button>
+          <!-- MOBILE BUTTON (ICON FIXED) -->
+          <button id="menuBtn" class="lg:hidden text-white text-2xl">
+            <i class="fa-solid fa-bars"></i>
+          </button>
         </div>
+      </div>
+
+      <!-- MOBILE MENU -->
+      <div
+        id="mobileMenu"
+        class="hidden lg:hidden absolute top-full left-0 w-full bg-[#241571] py-5"
+      >
+        <ul class="flex flex-col gap-4 px-6 text-white">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About us</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="pages.html">Pages</a></li>
+          <li><a href="case.html">Case Studies</a></li>
+          <li><a href="blog.html">Blog</a></li>
+
+          <li class="pt-2">
+            <a
+              href="contactUs.html"
+              class="block text-center bg-white text-[#5e2ced] py-3 rounded-full font-bold"
+            >
+              GET STARTED
+            </a>
+          </li>
+        </ul>
       </div>
     </header>
     <!-- Hero Content -->
-    <section class="relative pt-[200px] pb-[100px] overflow-hidden bg-[#241571]" style="background-image: url('assets/img/banner/vl-breadcrumb-bg.png'); background-size: cover; background-position: center;">
-      <div class="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div class="flex flex-col md:flex-row items-center justify-between">
-          <!-- Left text -->
-          <div class="w-full md:w-1/2 relative z-20">
-            <h1 class="text-[40px] md:text-[60px] font-bold text-white mb-2 mx-16 tracking-tight">About Us</h1>
-            <div class="flex items-center mx-16 gap-3 text-white text-[13px] font-medium">
-              <a href="index.html" class="hover:text-gray-200 transition-colors">Home</a> 
+    <section
+      class="overflow-hidden bg-[#241571] pt-[70px]"
+      style="
+        background-image: url(&quot;assets/img/banner/vl-breadcrumb-bg.png&quot;);
+        background-size: cover;
+
+        background-position: center;
+      "
+    >
+      <section class="pt-5">
+        <div
+          class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-center gap-0 md:gap-8 lg:gap-12"
+        >
+          <!-- Left Content -->
+          <div
+            class="flex-1 flex flex-col items-center md:items-start text-center md:text-left lg:justify-end"
+          >
+            <h1
+              class="text-[32px] sm:text-[40px] md:text-[50px] lg:text-[60px] font-bold text-white tracking-tight mb-3"
+            >
+              About Us
+            </h1>
+
+            <div
+              class="flex items-center gap-3 text-white text-[13px] sm:text-[14px] font-medium"
+            >
+              <a
+                href="index.html"
+                class="hover:text-gray-200 transition-colors duration-300"
+              >
+                Home
+              </a>
+
               <i class="fa-solid fa-angle-right text-[14px] opacity-80"></i>
-              <span class="text-white font-bold">About us</span>
+
+              <span class="font-bold">About Us</span>
             </div>
           </div>
-          
-          <!-- Right Image Area (Hidden on mobile to match structure, or shown) -->
-          <div class="hidden md:block w-full md:w-1/2">
-            <!-- Space for flex -->
+
+          <!-- Right Image -->
+          <div class="flex justify-center md:justify-center items-center">
+            <img
+              src="assets/img/banner/vl-breadcrumb-1.png"
+              alt="VR User"
+              class="sm:h-[180px] md:h-[220px] lg:h-[260px] xl:h-[300px]"
+            />
           </div>
         </div>
-      </div>
-
-      <!-- Absolute positioned elements to match reference exactly -->
-      <div class="absolute inset-0 pointer-events-none z-10">
-        <div class="max-w-[1320px] mx-auto h-full relative">
-          <!-- Target floating in middle -->
-          <div class="absolute left-[48%] top-[60%] -translate-y-1/2 animate-[bounce_3s_infinite]">
-            <img src="assets/img/icons/vl-emoji-4.2.svg" alt="Target Emoji" class="w-16 h-16 opacity-100" />
-          </div>
-
-          <!-- VR Guy aligned to bottom right -->
-          <div class="absolute right-[15%] bottom-0">
-            <!-- Faint fan behind VR guy -->
-            <img src="assets/img/icons/vl-fan-sm.svg" alt="" class="absolute left-1/2 top-[40%] -translate-x-1/2 -translate-y-1/2 w-[350px] max-w-none animate-[spin_10s_linear_infinite] opacity-30 -z-10" />
-            <img src="assets/img/banner/vl-breadcrumb-1.png" alt="VR User" class="h-[300px] object-contain object-bottom relative z-10" />
-          </div>
-
-          <!-- Megaphone floating on right -->
-          <div class="absolute right-[12%] top-[60%] -translate-y-1/2 animate-[bounce_4s_infinite_reverse]">
-            <img src="assets/img/icons/vl-emoji-4.3.svg" alt="Megaphone Emoji" class="w-20 h-20 opacity-100" />
-          </div>
-        </div>
-      </div>
+      </section>
     </section>
     <section class="py-16 bg-gray-50">
       <div
-        class="max-w-6xl mx-auto px-4 flex flex-col lg:flex-row items-center gap-10"
+        class="max-w-8xl mx-auto px-4 flex flex-col lg:flex-row items-center gap-10"
       >
         <!-- LEFT SECTION -->
         <div class="lg:w-1/2 w-full flex justify-center relative">
           <div
-            class="w-[280px] sm:w-[350px] h-[350px] sm:h-[450px] rounded-t-full overflow-hidden border-8 border-blue-700"
+            class="w-[400px] sm:w-[350px] h-[350px] sm:h-[450px] rounded-t-full overflow-hidden border-8 border-blue-700"
           >
             <img
               src="https://html.vikinglab.agency/otech/assets/img/about/vl-about-1.1.png"
@@ -306,7 +342,10 @@
           </div>
 
           <div
-            class="absolute -bottom-10 right-1/2 translate-x-1/2 lg:right-10 lg:translate-x-0 w-50 h-50 rounded-full overflow-hidden border-8 border-blue-700"
+            class="absolute -bottom-14
+            
+           right-1/2
+              translate-x-1/2 lg:right-10 lg:translate-x-0 w-[200px] h-[200px] rounded-full overflow-hidden border-8 border-blue-700"
           >
             <img
               src="https://html.vikinglab.agency/otech/assets/img/about/vl-about-1.2.png"
@@ -576,7 +615,7 @@
                 <img
                   src="images/vl-work-3.1.svg"
                   alt="Discovery & Planning Icon"
-                  class="w-12 h-12 object-contain transition-all duration-300 group-hover:brightness-0 group-hover:invert"
+                  class="w-12 h-12 object-contain transition-all duration-300 group-hover:bg-white"
                 />
               </span>
               <div
@@ -625,7 +664,7 @@
                 <img
                   src="images/vl-work-3.2.svg"
                   alt="Design & Development Icon"
-                  class="w-12 h-12 object-contain transition-all duration-300 group-hover:brightness-0 group-hover:invert"
+                  class="w-12 h-12 object-contain transition-all duration-300 group-hover:bg-white"
                 />
               </span>
 
@@ -675,7 +714,7 @@
                 <img
                   src="images/vl-work-3.3.svg"
                   alt="Continuous Improvement Icon"
-                  class="w-12 h-12 object-contain transition-all duration-300 group-hover:brightness-0 group-hover:invert"
+                  class="w-12 h-12 object-contain transition-all duration-300 group-hover:bg-white"
                 />
               </span>
 
@@ -725,7 +764,7 @@
                 <img
                   src="images/vl-work-3.4.svg"
                   alt="Launch & Support Icon"
-                  class="w-12 h-12 object-contain transition-all duration-300 group-hover:brightness-0 group-hover:invert"
+                  class="w-12 h-12 object-contain transition-all duration-300 group-hover:bg-white"
                 />
               </span>
 
@@ -1322,6 +1361,18 @@
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
 
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const menuBtn = document.getElementById("menuBtn");
+        const mobileMenu = document.getElementById("mobileMenu");
+
+        if (menuBtn && mobileMenu) {
+          menuBtn.addEventListener("click", function () {
+            mobileMenu.classList.toggle("hidden");
+          });
+        }
+      });
+    </script>
     <!-- services script -->
     <script>
       document.addEventListener("DOMContentLoaded", () => {
@@ -1356,6 +1407,7 @@
         });
       });
     </script>
+
     <!-- testimonial -->
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
